@@ -1,0 +1,15 @@
+{
+    "AUTHORIZED_ADMINS": [
+        "chicago311",
+        "LesterRonquillo",
+        "Aldrin1212"
+    ],
+    "POINTS_PER_CORRECT_ANSWER": 5,
+    "HINT_PENALTY": 1,
+    "MAX_HINTS": 4,
+    "AUTO_NEXT_ENABLED": true,
+    "NEXT_GAME_DELAY": 30,
+    "USE_DESIGNATED_CHAT": true,
+    "CHAT_ID": -1708240849,
+    "CHAT_HERE": "https://t.me/tamagowarriors/332581"
+}
