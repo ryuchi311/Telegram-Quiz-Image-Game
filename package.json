@@ -1,0 +1,12 @@
+{
+  "name": "quiz-image-game",
+  "version": "1.0.0",
+  "description": "Full-stack React + Express Quiz Image Game",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "start": "node --use-system-ca server/index.js",
+    "dev:server": "node --use-system-ca server/index.js",
+    "dev:client": "npm --prefix client run dev"
+  }
+}

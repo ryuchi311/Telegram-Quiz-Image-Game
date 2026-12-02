@@ -1,38 +1,14 @@
 [
-    {
-        "username": "chicago311",
-        "full_name": "Chi | BrgyTamago | Freelance",
-        "score": 10,
-        "join_date": "2025-01-29 11:11:50"
-    },
-    {
-        "username": "elycart",
-        "full_name": "ely | boosting service",
-        "score": 0,
-        "join_date": "2026-06-21 13:01:56"
-    },
-    {
-        "username": "angelynyn",
-        "full_name": "Angel",
-        "score": 0,
-        "join_date": "2026-06-21 13:01:56"
-    },
-    {
-        "username": "NoMoreYap",
-        "full_name": "ACEHILR",
-        "score": 0,
-        "join_date": "2026-06-21 13:01:56"
-    },
-    {
-        "username": "Shareyurmoney",
-        "full_name": "MAHAL BIGAS\ud83d\ude09 GASOLINA,ITLOG,KAPE, MAHAL LAHAT,ULAM, ASIN,WALANG",
-        "score": 0,
-        "join_date": "2026-06-21 13:01:57"
-    },
-    {
-        "username": "jennienotinthemood",
-        "full_name": "Miss B \ud80c\udce0",
-        "score": 0,
-        "join_date": "2026-06-21 13:01:58"
-    }
+  {
+    "username": "chicago311",
+    "full_name": "Chi | BrgyTamago | Freelance",
+    "score": 4,
+    "join_date": "2026-12-02 18:24:53"
+  },
+  {
+    "username": "test",
+    "full_name": "test",
+    "score": 0,
+    "join_date": "2026-12-02 19:43:00"
+  }
 ]

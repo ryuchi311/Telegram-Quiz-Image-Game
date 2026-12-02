@@ -1,248 +1,84 @@
-# 🎮 Telegram Quiz Game Bot
+# 🎯 Quiz Image Game (Telegram Bot + Web Dashboard)
 
-A feature-rich Telegram bot for hosting interactive quiz games with images. Players guess the correct answers to earn points, with support for hints, leaderboards, and administrative controls.
+A friendly, full-stack **React + Node.js/Express** picture-guessing quiz game that connects directly to **Telegram** — built to be simple for non-technical users to run and manage.
 
-## 🌟 Features
+---
 
-### Core Game Features
-- Image-based quiz questions with text answers
-- Point scoring system (5 points per correct answer)
-- Hint system with point penalties
-- Automatic game progression
-- Real-time leaderboard tracking
+## ✨ Features
 
-### Player Features
-- Player registration system
-- Individual score tracking
-- Detailed player statistics
-- Customizable hint system
-- Interactive game commands
+- **📊 Friendly Web Dashboard (`http://localhost:5181`)**:
+  - Live Telegram bot connection status & active round preview
+  - One-click **Start Game**, **Next Puzzle**, and **End Game** controls synced directly with your Telegram group
+  - **💬 Game Chat**: Live Telegram-style web chat view
+  - **🖼️ Puzzles (Single & Batch Upload)**: Drag-and-drop multiple images at once, auto-fill answers from filenames, edit answers, search, and bulk delete
+  - **🏆 Leaderboard**: Ranked scores with medals, search, sorting, CSV export, and Clear Scores with Undo
+  - **⚙️ Game Rules**: Plain-English controls for points per answer, hint cost, max hints, auto-next rounds, and host usernames
+- **🤖 Telegram Group Bot (`grammy`)**:
+  - Posts puzzle images directly in your Telegram group (including Forum/Topic groups)
+  - Automatically deletes the previous round's puzzle photo & hint messages when moving to the next round so the chat stays focused on the current puzzle
+  - Progressive 3-stage hint system with configurable point penalties
 
-### Administrative Controls
-- Game start/stop functionality
-- Score reset capabilities
-- Next question control
-- Participant management
-- Pinned message management
+---
 
-### Technical Features
-- Asynchronous operation
-- File-based persistence
-- Error handling and logging
-- Environment variable configuration
- - Player data file is now `Pydata/registeredplayer.json` (migrated automatically from `guessjoin.txt`)
-- Modular code structure
+## 🚀 Quick Start (Windows — 1 Click)
 
-## 📋 Prerequisites
+1. Install **Node.js** (v18 or newer) from [nodejs.org](https://nodejs.org/).
+2. Create or edit `.env` in the project root with your Telegram bot token from **@BotFather**:
+   ```env
+   TELEGRAM_BOT_TOKEN=your_bot_token_here
+   ```
+3. Double-click **`run.bat`**.
+   - On first run, it will ask **`Do you want to install requirements and build the app now? [Y/N]`** — press **Y**.
+   - On future runs, it detects everything is already installed and starts immediately, opening **http://localhost:5181** in your browser.
 
-- Python 3.8+
-- Telegram Bot Token
-- Required Python packages:
-  - python-telegram-bot
-  - python-dotenv
-  - httpx
-  - asyncio
+---
 
-## 🚀 Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/ryuchi311/Telegram-Quiz-Image-Game-Bot.git
-cd Telegram-Quiz-Image-Game-Bot
-
-```
-
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-3. Create a `.env` file with your configuration:
-```env
-TELEGRAM_BOT_TOKEN=your_bot_token_here
-ADMIN_IDS=comma,separated,admin,ids
-ONLINE_TIMEOUT=300
-```
-
-4. Set up the directory structure:
-```
-PyGuessgame/
-├── Pydata/
-│   ├── tokenimage/     # Store quiz images here
-│   ├── tokenimage.json # Image metadata
-│   └── registeredplayer.json   # Player data (migrated from guessjoin.txt)
-├── guessbot.log
-└── pyguessinggame.py
-```
-
-## 🎯 Usage
-
-### Starting the Bot
-```bash
-python pyguessinggame.py
-```
-
-### One‑Click Run Scripts
-Use the provided helper scripts to create a `.venv`, install `requirements.txt`, and run the game in one command.
-
-- Windows PowerShell:
-
-```powershell
-.\run_game.ps1
-```
-
-- Windows CMD:
-
-```bat
-run_game.bat
-```
-
-- macOS / Linux:
-
-```bash
-./run_game.sh
-```
-
-These scripts will create `.venv` if missing, install requirements, and launch `pyguessinggame.py`.
-
-### Admin Portal
-An Admin web portal is available to manage the game, upload images, view leaderboard and bot activity, and Start/Stop the bot.
-
-Use the admin launcher for one-click start (verifies `.venv` and installs requirements):
-
-- PowerShell (Windows):
-
-```powershell
-.\run_admin.ps1
-```
-
-- CMD (Windows):
-
-```bat
-run_admin.bat
-```
-
-- macOS / Linux:
-
-```bash
-./run_admin.sh
-```
-
-The portal runs on port `8000` by default. It reads and writes resource files in the `Pydata` folder.
+## 💬 Telegram Commands
 
 ### Player Commands
-- `/startpalaro` - Start the game bot
-- `/join_participate` - Join the game
-- `/gamerules` - View game rules
-- `/scores` - View current scores
-- `/hint` - Get a hint (with point penalty)
+- `/startpalaro` or `/start` — Welcome message & command list
+- `/join_participate` — Join the game to track your score
+- `/gamerules` — View current scoring & hint rules
+- `/hint` — Reveal a progressive hint (reduces potential points)
+- `/scores` or `/leaderboard` — View the top 10 players
 
-### Admin Commands
-- `/start_game` - Start a new game session
-- `/end_game` - End the current game
-- `/next_game` - Move to next question
-- `/reset_scores` - Reset all scores
+### Host / Admin Commands
+*(Add your Telegram username under **⚙️ Game Rules → Game Hosts** in the dashboard)*
+- `/start_game` — Start a new game and post the first puzzle image
+- `/next_game` — Skip to the next puzzle
+- `/end_game` — End the current game
 
-## 🎲 Game Rules
+---
 
-1. Players must register using `/join_participate`
-2. Each correct answer awards 5 points
-3. Using hints reduces potential points by 1
-4. Maximum 4 hints per puzzle
-5. First correct answer wins points
-6. Automatic 60-second delay between questions
+## 🛠️ Manual Commands (Developers)
 
-## 🛠 Technical Implementation
+```bash
+# Install all dependencies
+npm run install:all
 
-### Key Components
-- `QuizGame` class: Core game logic and state management
-- `QuizBot` class: Telegram bot implementation and command handling
-- File-based persistence for player data and game state
-- Asynchronous event handling using `python-telegram-bot`
+# Build the React frontend
+npm run build
 
-### Data Structure
-- Player data stored in JSON format
-- Image metadata in separate JSON file
-- Logging system for debugging and monitoring
+# Start the server + Telegram bot on port 5181
+npm start
+```
 
-### Error Handling
-- Comprehensive error logging
-- Graceful failure recovery
-- User-friendly error messages
-- Admin notification for critical errors
+---
 
-## 🔐 Security Features
+## 📁 Project Structure
 
-- Admin-only commands protection
-- Environment variable configuration
-- Safe file handling
-- Input validation
-- Error logging
-
-## 📝 Logging
-
-The bot maintains detailed logs in `guessbot.log`:
-- Game events
-- Error tracking
-- Player actions
-- Administrative actions
-- System status
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🔧 Troubleshooting
-
-### Common Issues
-1. Bot not responding
-   - Check bot token
-   - Verify internet connection
-   - Check logs for errors
-
-2. Image loading fails
-   - Verify image path
-   - Check file permissions
-   - Ensure correct file format
-
-3. Admin commands not working
-   - Verify admin IDs in .env
-   - Check username spelling
-   - Ensure proper command format
-
-## 📚 Dependencies
-
-- python-telegram-bot==20.7
-- python-dotenv==1.0.0
-- httpx==0.25.2
-- asyncio==3.4.3
-
-## 🎨 Customization
-
-### Adding New Images
-1. Place images in `Pydata/tokenimage/`
-2. Update `tokenimage.json`
-3. Follow naming convention
-
-### Modifying Game Rules
-- Edit point values in constants
-- Adjust hint penalties
-- Customize time delays
-- Modify message formats
-
-## 📈 Future Improvements
-
-- Multiple game modes
-- Team play support
-- Custom hint types
-- Achievement system
-- Statistics dashboard
-- Internationalization
+```text
+├── run.bat               # One-click Windows launcher & installer
+├── package.json          # Root scripts
+├── .env                  # TELEGRAM_BOT_TOKEN configuration
+├── Pydata/
+│   ├── 4images/          # Puzzle image files
+│   ├── 4images.json      # Puzzle list & answers
+│   ├── registeredplayer.json # Player scores & leaderboard
+│   └── settings.json     # Game rules & host settings
+├── server/
+│   ├── index.js          # Express REST API, game engine & static frontend server
+│   └── telegramBot.js    # Telegram bot bridge (grammy)
+└── client/
+    └── src/              # React + Vite Dashboard UI
+```
